@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 4%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(0, 0%, 8%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(0, 0%, 4%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --primary: hsl(159, 84%, 39%);
+  --primary-foreground: hsl(0, 0%, 2%);
+  --secondary: hsl(0, 0%, 12%);
+  --secondary-foreground: hsl(0, 0%, 90%);
+  --muted: hsl(0, 0%, 20%);
+  --muted-foreground: hsl(0, 0%, 65%);
+  --accent: hsl(43, 96%, 56%);
+  --accent-foreground: hsl(0, 0%, 2%);
+  --destructive: hsl(356, 91%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 15%);
+  --input: hsl(0, 0%, 15%);
+  --ring: hsl(159, 84%, 39%);
+  --chart-1: hsl(159, 84%, 39%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(43, 96%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(0, 0%, 8%);
+  --sidebar-foreground: hsl(0, 0%, 95%);
+  --sidebar-primary: hsl(159, 84%, 39%);
+  --sidebar-primary-foreground: hsl(0, 0%, 2%);
+  --sidebar-accent: hsl(0, 0%, 12%);
+  --sidebar-accent-foreground: hsl(159, 84%, 39%);
+  --sidebar-border: hsl(0, 0%, 15%);
+  --sidebar-ring: hsl(159, 84%, 39%);
+  --font-sans: 'Vazir', 'Open Sans', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 12px;
+  --shadow-2xs: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 1px 2px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 1px 2px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 2px 4px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 4px 6px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 8px 10px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(0, 0%, 4%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(0, 0%, 8%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(0, 0%, 4%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --primary: hsl(159, 84%, 39%);
+  --primary-foreground: hsl(0, 0%, 2%);
+  --secondary: hsl(0, 0%, 12%);
+  --secondary-foreground: hsl(0, 0%, 90%);
+  --muted: hsl(0, 0%, 20%);
+  --muted-foreground: hsl(0, 0%, 65%);
+  --accent: hsl(43, 96%, 56%);
+  --accent-foreground: hsl(0, 0%, 2%);
+  --destructive: hsl(356, 91%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 15%);
+  --input: hsl(0, 0%, 15%);
+  --ring: hsl(159, 84%, 39%);
+  --chart-1: hsl(159, 84%, 39%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(43, 96%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(0, 0%, 8%);
+  --sidebar-foreground: hsl(0, 0%, 95%);
+  --sidebar-primary: hsl(159, 84%, 39%);
+  --sidebar-primary-foreground: hsl(0, 0%, 2%);
+  --sidebar-accent: hsl(0, 0%, 12%);
+  --sidebar-accent-foreground: hsl(159, 84%, 39%);
+  --sidebar-border: hsl(0, 0%, 15%);
+  --sidebar-ring: hsl(159, 84%, 39%);
+  --font-sans: 'Vazir', 'Open Sans', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 12px;
+  --shadow-2xs: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 1px 2px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 1px 2px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 2px 4px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 4px 6px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00), 0px 8px 10px -1px hsl(159, 84%, 39% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(159, 84%, 39% / 0.00);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Vazir', 'Open Sans', sans-serif;
+    direction: rtl;
+  }
+
+  html {
+    direction: rtl;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+
+  .floating-animation {
+    animation: floating 3s ease-in-out infinite;
+  }
+
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #10B981, #F59E0B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
