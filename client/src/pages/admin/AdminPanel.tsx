@@ -14,9 +14,10 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
 export default function AdminPanel() {
-  const { user, logout, isAuthenticated } = useAuth();
+  const { user, login, logout, isAuthenticated, isLoginPending, loginError } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [loginForm, setLoginForm] = useState({ username: "", password: "" });
 
   const [newProduct, setNewProduct] = useState({
     name: "",
@@ -163,8 +164,74 @@ export default function AdminPanel() {
     }));
   };
 
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await login(loginForm);
+      toast({ title: "ورود موفقیت‌آمیز" });
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "خطا در ورود",
+        description: error?.message || "اطلاعات ورود نادرست است"
+      });
+    }
+  };
+
   if (!isAuthenticated) {
-    return null;
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-8" dir="rtl">
+        <Card className="w-full max-w-md">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl gradient-text">ورود به پنل مدیریت</CardTitle>
+            <p className="text-muted-foreground">Persepuzzle Admin Panel</p>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <Label htmlFor="username">نام کاربری</Label>
+                <Input
+                  id="username"
+                  type="email"
+                  value={loginForm.username}
+                  onChange={(e) => setLoginForm(prev => ({ ...prev, username: e.target.value }))}
+                  placeholder="mohamadnadimi84@gmail.com"
+                  className="text-right"
+                  data-testid="login-username-input"
+                  required
+                />
+              </div>
+              <div>
+                <Label htmlFor="password">رمز عبور</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={loginForm.password}
+                  onChange={(e) => setLoginForm(prev => ({ ...prev, password: e.target.value }))}
+                  placeholder="Akliir"
+                  className="text-right"
+                  data-testid="login-password-input"
+                  required
+                />
+              </div>
+              {loginError && (
+                <p className="text-sm text-destructive text-center">
+                  اطلاعات ورود نادرست است
+                </p>
+              )}
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={isLoginPending}
+                data-testid="login-submit-button"
+              >
+                {isLoginPending ? "در حال ورود..." : "ورود"}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    );
   }
 
   return (

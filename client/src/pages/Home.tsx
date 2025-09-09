@@ -47,6 +47,7 @@ export default function Home() {
         const elementId = element.id || Math.random().toString();
         
         if (elementTop < window.innerHeight - elementVisible) {
+          element.classList.add('revealed');
           setRevealedElements(prev => new Set(prev).add(elementId));
         }
       });

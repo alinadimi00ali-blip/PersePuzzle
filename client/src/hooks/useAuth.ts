@@ -16,6 +16,17 @@ export function useAuth() {
 
   const { data: user, isLoading } = useQuery<User | null>({
     queryKey: ["/api/auth/me"],
+    queryFn: async () => {
+      try {
+        const response = await apiRequest("GET", "/api/auth/me");
+        return response.json();
+      } catch (error: any) {
+        if (error.message.includes("401")) {
+          return null;
+        }
+        throw error;
+      }
+    },
     retry: false,
     staleTime: Infinity,
   });
@@ -23,9 +34,14 @@ export function useAuth() {
   const loginMutation = useMutation({
     mutationFn: async (credentials: LoginCredentials) => {
       const response = await apiRequest("POST", "/api/auth/login", credentials);
-      return response.json();
+      const data = await response.json();
+      if (!data.success) {
+        throw new Error(data.message || "خطا در ورود");
+      }
+      return data;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      queryClient.setQueryData(["/api/auth/me"], data.user);
       queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
     },
   });
