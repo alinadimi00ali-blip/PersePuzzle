@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import AdminLogin from "./AdminLogin";
 import { Menu, Puzzle, Shield } from "lucide-react";
+import logoImage from "@assets/file_00000000029861f49fa55991f0b7b6dd_1757388518160.png";
 
 export default function Header() {
   const [showAdminLogin, setShowAdminLogin] = useState(false);
@@ -22,8 +23,12 @@ export default function Header() {
         <nav className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center space-x-4 space-x-reverse">
-              <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
-                <Puzzle className="text-primary-foreground text-xl" />
+              <div className="w-12 h-12 rounded-lg overflow-hidden">
+                <img 
+                  src={logoImage} 
+                  alt="Persepuzzle Logo" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h1 className="text-2xl font-bold gradient-text">Persepuzzle</h1>
             </Link>

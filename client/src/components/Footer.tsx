@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Puzzle, Phone } from "lucide-react";
 import { makePhoneCall, formatPhoneNumber } from "@/lib/phone";
+import logoImage from "@assets/file_00000000029861f49fa55991f0b7b6dd_1757388518160.png";
 
 export default function Footer() {
   const phoneNumber = "09159127816";
@@ -12,8 +13,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center space-x-4 space-x-reverse mb-4">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <Puzzle className="text-primary-foreground" />
+              <div className="w-10 h-10 rounded-lg overflow-hidden">
+                <img 
+                  src={logoImage} 
+                  alt="Persepuzzle Logo" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold gradient-text">Persepuzzle</h3>
             </div>
