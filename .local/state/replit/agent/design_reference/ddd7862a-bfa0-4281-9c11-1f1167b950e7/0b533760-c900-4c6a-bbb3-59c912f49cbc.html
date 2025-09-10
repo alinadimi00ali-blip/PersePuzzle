@@ -1,0 +1,820 @@
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persepuzzle - آینه پازل و شیشه های تخصصی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    vazir: ['Vazir', 'sans-serif'],
+                    inter: ['Inter', 'sans-serif'],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --background: hsl(0 0% 4%);
+            --foreground: hsl(0 0% 98%);
+            --card: hsl(0 0% 8%);
+            --card-foreground: hsl(0 0% 95%);
+            --primary: hsl(159 84% 39%);
+            --primary-foreground: hsl(0 0% 2%);
+            --secondary: hsl(0 0% 12%);
+            --secondary-foreground: hsl(0 0% 90%);
+            --muted: hsl(0 0% 20%);
+            --muted-foreground: hsl(0 0% 65%);
+            --accent: hsl(43 96% 56%);
+            --accent-foreground: hsl(0 0% 2%);
+            --border: hsl(0 0% 15%);
+            --ring: hsl(159 84% 39%);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        .floating-animation {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #10B981, #F59E0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+    <!-- @COMPONENT: Header [Navigation and logo] -->
+    <header class="fixed top-0 w-full z-50 glass-effect">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Logo placeholder - User will provide logo -->
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-puzzle-piece text-primary-foreground text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold gradient-text">Persepuzzle</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#home" class="hover:text-primary transition-colors">خانه</a>
+                    <a href="#products" class="hover:text-primary transition-colors">محصولات</a>
+                    <a href="#gallery" class="hover:text-primary transition-colors">گالری</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">تماس</a>
+                    <button onclick="showAdminLogin()" class="text-sm hover:text-primary transition-colors">
+                        <i class="fas fa-user-shield"></i>
+                    </button>
+                </div>
+
+                <button class="md:hidden text-foreground" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-card border-t border-border">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="#home" class="block hover:text-primary transition-colors">خانه</a>
+                <a href="#products" class="block hover:text-primary transition-colors">محصولات</a>
+                <a href="#gallery" class="block hover:text-primary transition-colors">گالری</a>
+                <a href="#contact" class="block hover:text-primary transition-colors">تماس</a>
+                <button onclick="showAdminLogin()" class="block text-right hover:text-primary transition-colors">
+                    پنل مدیریت
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: Hero Section [Main showcase area] -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative">
+        <!-- Animated background pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-1/4 left-1/4 w-32 h-32 bg-primary rounded-full blur-3xl floating-animation"></div>
+            <div class="absolute top-3/4 right-1/4 w-24 h-24 bg-accent rounded-full blur-2xl floating-animation" style="animation-delay: 1s;"></div>
+        </div>
+
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="scroll-reveal">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    <span class="gradient-text">آینه پازل</span><br>
+                    <span class="text-foreground">و شیشه های تخصصی</span>
+                </h1>
+                <p class="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+                    تولیدکننده انواع آینه پازل، آینه بگ لایت، شاسی کنسول و شیشه های تخصصی با کیفیت برتر و طراحی منحصر به فرد
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="makeCall()" class="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover-glow transition-all">
+                        <i class="fas fa-phone ml-2"></i>
+                        ثبت سفارش
+                    </button>
+                    <a href="#gallery" class="border border-border px-8 py-4 rounded-lg text-lg font-semibold hover:bg-secondary transition-all">
+                        مشاهده گالری
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Products Section [Main product categories] -->
+    <section id="products" class="py-20 bg-card">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4 gradient-text">محصولات ما</h2>
+                <p class="text-muted-foreground text-lg">انواع آینه و شیشه با کیفیت و طراحی منحصر به فرد</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Main Products -->
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="bg-background rounded-xl p-6 hover-glow transition-all cursor-pointer" onclick="showProductPage('puzzle-mirrors')">
+                        <!-- Professional mirror mosaic with geometric patterns -->
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="آینه پازل" class="w-full h-48 object-cover rounded-lg mb-4" data-mock-image="true">
+                        <h3 class="text-xl font-semibold mb-2">آینه پازل</h3>
+                        <p class="text-muted-foreground text-sm">طراحی های منحصر به فرد با ترکیب قطعات آینه</p>
+                        <i class="fas fa-puzzle-piece text-primary text-2xl mt-4"></i>
+                    </div>
+                </div>
+
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="bg-background rounded-xl p-6 hover-glow transition-all cursor-pointer" onclick="showProductPage('big-light-mirrors')">
+                        <!-- Modern bathroom with LED backlit mirror -->
+                        <img src="https://pixabay.com/get/g2f4bda7d99f37f6735159023fe7313f000a287c684f1f23323bd60f320da0739578ae20a34c541b9c585c86514ed6f3fe89b74a1f60b8deec2719074a073c3ed_1280.jpg" alt="آینه بگ لایت" class="w-full h-48 object-cover rounded-lg mb-4" data-mock-image="true">
+                        <h3 class="text-xl font-semibold mb-2">آینه بگ لایت</h3>
+                        <p class="text-muted-foreground text-sm">آینه های روشنایی دار با LED های مدرن</p>
+                        <i class="fas fa-lightbulb text-accent text-2xl mt-4"></i>
+                    </div>
+                </div>
+
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="bg-background rounded-xl p-6 hover-glow transition-all cursor-pointer" onclick="showProductPage('console-frames')">
+                        <!-- Elegant console table with mirror frame -->
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="شاسی کنسول" class="w-full h-48 object-cover rounded-lg mb-4" data-mock-image="true">
+                        <h3 class="text-xl font-semibold mb-2">شاسی کنسول</h3>
+                        <p class="text-muted-foreground text-sm">قاب های زیبا و مقاوم برای آینه ها</p>
+                        <i class="fas fa-border-style text-primary text-2xl mt-4"></i>
+                    </div>
+                </div>
+
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="bg-background rounded-xl p-6 hover-glow transition-all cursor-pointer" onclick="showProductPage('deformed-mirrors')">
+                        <!-- Artistic curved mirror with unique reflection -->
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="آینه دفورمه" class="w-full h-48 object-cover rounded-lg mb-4" data-mock-image="true">
+                        <h3 class="text-xl font-semibold mb-2">آینه دفورمه</h3>
+                        <p class="text-muted-foreground text-sm">آینه های هنری با انعکاس منحنی</p>
+                        <i class="fas fa-wave-square text-accent text-2xl mt-4"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Glass Products -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-center mb-8 text-primary">محصولات شیشه ای</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div data-mock="true" class="scroll-reveal">
+                        <div class="bg-background rounded-xl p-4 hover-glow transition-all cursor-pointer" onclick="showProductPage('double-glass')">
+                            <!-- Modern double-pane window installation -->
+                            <img src="https://pixabay.com/get/g6f02b1e02a3efece3ebe09979e2619ca3624b0517aa7935e0677decababdc647a71a3608d23665c466a7c49a250c1ffe059def6278226cef90fde9caaa9fab71_1280.jpg" alt="شیشه دوجداره" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true">
+                            <h4 class="font-semibold mb-1">شیشه دوجداره</h4>
+                            <p class="text-muted-foreground text-xs">عایق صوت و حرارت</p>
+                        </div>
+                    </div>
+
+                    <div data-mock="true" class="scroll-reveal">
+                        <div class="bg-background rounded-xl p-4 hover-glow transition-all cursor-pointer" onclick="showProductPage('security-glass')">
+                            <!-- Reinforced security glass panel -->
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="شیشه سکوریت" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true">
+                            <h4 class="font-semibold mb-1">شیشه سکوریت</h4>
+                            <p class="text-muted-foreground text-xs">ایمنی بالا و مقاومت</p>
+                        </div>
+                    </div>
+
+                    <div data-mock="true" class="scroll-reveal">
+                        <div class="bg-background rounded-xl p-4 hover-glow transition-all cursor-pointer" onclick="showProductPage('textured-glass')">
+                            <!-- Decorative textured glass with patterns -->
+                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="شیشه مشجر" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true">
+                            <h4 class="font-semibold mb-1">شیشه مشجر</h4>
+                            <p class="text-muted-foreground text-xs">طرح های تزیینی</p>
+                        </div>
+                    </div>
+
+                    <div data-mock="true" class="scroll-reveal">
+                        <div class="bg-background rounded-xl p-4 hover-glow transition-all cursor-pointer" onclick="showProductPage('glass-hinges')">
+                            <!-- High-quality glass door hinges -->
+                            <img src="https://pixabay.com/get/g652c91f981a5ba893e4a13b96ffe27167f9fef9f745584bd64e871291a6161ab17f605cc3207476b6f69277b56ea4b8a702663ef6150f8fec4101109ee9d58ed_1280.jpg" alt="لولا شیشه سکوریت" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true">
+                            <h4 class="font-semibold mb-1">لولا شیشه سکوریت</h4>
+                            <p class="text-muted-foreground text-xs">متصل کننده های مقاوم</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button onclick="makeCall()" class="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover-glow transition-all">
+                    <i class="fas fa-phone ml-2"></i>
+                    ثبت سفارش محصولات
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Products Section -->
+
+    <!-- @COMPONENT: Gallery Section [Special effects gallery] -->
+    <section id="gallery" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4 gradient-text">گالری تصاویر</h2>
+                <p class="text-muted-foreground text-lg">نمونه کارهای انجام شده و پروژه های موفق</p>
+            </div>
+
+            <!-- Gallery Grid with Special Effects -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- @MAP: galleryItems.map(item => ( -->
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="relative group overflow-hidden rounded-xl hover-glow transition-all cursor-pointer" onclick="openGalleryModal(0)">
+                        <!-- Stunning puzzle mirror installation in modern living room -->
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="پروژه آینه پازل" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4">
+                                <h4 class="text-white font-semibold">آینه پازل مدرن</h4>
+                                <p class="text-gray-300 text-sm">سالن زیبایی لوکس</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="relative group overflow-hidden rounded-xl hover-glow transition-all cursor-pointer" onclick="openGalleryModal(1)">
+                        <!-- Contemporary LED mirror installation in upscale bathroom -->
+                        <img src="https://pixabay.com/get/ga5c2635806da552778d1eed8585dd7454dd375d51593aec970e8af25b345b80e3cda2bbc399e416584f5fd1f8298256dba53d3c8c68668bd0adcdb44efa92a51_1280.jpg" alt="آینه بگ لایت" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4">
+                                <h4 class="text-white font-semibold">آینه بگ لایت</h4>
+                                <p class="text-gray-300 text-sm">هتل پنج ستاره</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="relative group overflow-hidden rounded-xl hover-glow transition-all cursor-pointer" onclick="openGalleryModal(2)">
+                        <!-- Elegant double glass window in modern office building -->
+                        <img src="https://pixabay.com/get/ga3b91aa8d26e606da44485e4e7acf6b463a62b1c30ee94444969e1617543b4ab1b1bdb9781d49469d352752c188ea553ec7c96170a81417e52ed35b37ddc81da_1280.jpg" alt="شیشه دوجداره" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4">
+                                <h4 class="text-white font-semibold">شیشه دوجداره</h4>
+                                <p class="text-gray-300 text-sm">مجتمع اداری</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="relative group overflow-hidden rounded-xl hover-glow transition-all cursor-pointer" onclick="openGalleryModal(3)">
+                        <!-- Professional console frame setup in luxury showroom -->
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="شاسی کنسول" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4">
+                                <h4 class="text-white font-semibold">شاسی کنسول</h4>
+                                <p class="text-gray-300 text-sm">شرکت طراحی</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="relative group overflow-hidden rounded-xl hover-glow transition-all cursor-pointer" onclick="openGalleryModal(4)">
+                        <!-- Artistic deformed mirror in creative studio space -->
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="آینه دفورمه" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4">
+                                <h4 class="text-white font-semibold">آینه دفورمه</h4>
+                                <p class="text-gray-300 text-sm">گالری هنری</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-mock="true" class="scroll-reveal">
+                    <div class="relative group overflow-hidden rounded-xl hover-glow transition-all cursor-pointer" onclick="openGalleryModal(5)">
+                        <!-- High-end security glass installation in commercial building -->
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="شیشه سکوریت" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4">
+                                <h4 class="text-white font-semibold">شیشه سکوریت</h4>
+                                <p class="text-gray-300 text-sm">مرکز خرید</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <div class="text-center">
+                <button onclick="makeCall()" class="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover-glow transition-all">
+                    <i class="fas fa-phone ml-2"></i>
+                    ثبت سفارش پروژه
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Gallery Section -->
+
+    <!-- @COMPONENT: Contact Section [Contact information] -->
+    <section id="contact" class="py-20 bg-card">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4 gradient-text">تماس با ما</h2>
+                <p class="text-muted-foreground text-lg">برای مشاوره و سفارش با ما در ارتباط باشید</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="scroll-reveal">
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                <i class="fas fa-phone text-primary-foreground"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">شماره تماس</h4>
+                                <p class="text-muted-foreground" data-bind="phone">09159127816</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-accent-foreground"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">ایمیل</h4>
+                                <p class="text-muted-foreground" data-bind="email">info@persepuzzle.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-secondary-foreground"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">ساعات کاری</h4>
+                                <p class="text-muted-foreground">شنبه تا چهارشنبه: ۸ صبح تا ۶ عصر</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal">
+                    <div class="bg-background rounded-xl p-8">
+                        <h3 class="text-xl font-semibold mb-6">درخواست مشاوره</h3>
+                        <form data-implementation="Should validate and submit contact form">
+                            <div class="space-y-4">
+                                <input type="text" placeholder="نام و نام خانوادگی" class="w-full bg-card border border-border rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition-colors" data-mock="true">
+                                <input type="tel" placeholder="شماره تماس" class="w-full bg-card border border-border rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition-colors" data-mock="true">
+                                <textarea placeholder="توضیحات پروژه" rows="4" class="w-full bg-card border border-border rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition-colors resize-none" data-mock="true"></textarea>
+                                <button type="button" onclick="makeCall()" class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover-glow transition-all">
+                                    تماس با ما
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Contact Section -->
+
+    <!-- @COMPONENT: Footer [Site footer] -->
+    <footer class="bg-background border-t border-border py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-4 space-x-reverse mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-puzzle-piece text-primary-foreground"></i>
+                        </div>
+                        <h3 class="text-xl font-bold gradient-text">Persepuzzle</h3>
+                    </div>
+                    <p class="text-muted-foreground">تولیدکننده انواع آینه پازل و شیشه های تخصصی با کیفیت برتر</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">لینک های مفید</h4>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-muted-foreground hover:text-primary transition-colors">خانه</a>
+                        <a href="#products" class="block text-muted-foreground hover:text-primary transition-colors">محصولات</a>
+                        <a href="#gallery" class="block text-muted-foreground hover:text-primary transition-colors">گالری</a>
+                        <a href="#contact" class="block text-muted-foreground hover:text-primary transition-colors">تماس</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">تماس سریع</h4>
+                    <button onclick="makeCall()" class="bg-primary text-primary-foreground px-6 py-2 rounded-lg hover-glow transition-all">
+                        <i class="fas fa-phone ml-2"></i>
+                        ۰۹۱۵۹۱۲۷۸۱۶
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-t border-border mt-8 pt-8 text-center">
+                <p class="text-muted-foreground">&copy; ۱۴۰۳ Persepuzzle. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- @COMPONENT: Admin Login Modal [Admin authentication] -->
+    <div id="adminModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-card rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <i class="fas fa-user-shield text-primary text-3xl mb-4"></i>
+                <h3 class="text-xl font-semibold">ورود به پنل مدیریت</h3>
+            </div>
+            
+            <form id="adminForm" data-implementation="Should authenticate with provided credentials">
+                <div class="space-y-4">
+                    <input type="email" id="adminEmail" placeholder="ایمیل" class="w-full bg-background border border-border rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition-colors" data-mock="true">
+                    <input type="password" id="adminPassword" placeholder="رمز عبور" class="w-full bg-background border border-border rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition-colors" data-mock="true">
+                    <button type="button" onclick="attemptLogin()" class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover-glow transition-all">
+                        ورود
+                    </button>
+                    <button type="button" onclick="hideAdminLogin()" class="w-full border border-border py-3 rounded-lg font-semibold hover:bg-secondary transition-all">
+                        انصراف
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Admin Login Modal -->
+
+    <!-- @COMPONENT: Admin Panel [Content management] -->
+    <div id="adminPanel" class="fixed inset-0 bg-background z-50 hidden overflow-y-auto">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold gradient-text">پنل مدیریت</h2>
+                <button onclick="logoutAdmin()" class="bg-destructive text-destructive-foreground px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                    خروج
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Image Management -->
+                <div class="bg-card rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4">مدیریت تصاویر</h3>
+                    <div class="space-y-4" data-implementation="Should implement image upload and management">
+                        <div class="border-2 border-dashed border-border rounded-lg p-8 text-center">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-muted-foreground mb-4"></i>
+                            <p class="text-muted-foreground">کلیک کنید یا تصاویر را اینجا بکشید</p>
+                            <input type="file" multiple accept="image/*" class="hidden" data-mock="true">
+                        </div>
+                        <button class="w-full bg-primary text-primary-foreground py-2 rounded-lg hover-glow transition-all">
+                            آپلود تصاویر
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Management -->
+                <div class="bg-card rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4">مدیریت محتوا</h3>
+                    <div class="space-y-4" data-implementation="Should implement content editing">
+                        <textarea placeholder="عنوان صفحه اصلی" class="w-full bg-background border border-border rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition-colors" data-mock="true"></textarea>
+                        <textarea placeholder="توضیحات" rows="4" class="w-full bg-background border border-border rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition-colors resize-none" data-mock="true"></textarea>
+                        <button class="w-full bg-accent text-accent-foreground py-2 rounded-lg hover-glow transition-all">
+                            ذخیره تغییرات
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Admin Panel -->
+
+    <!-- @COMPONENT: Gallery Modal [Image viewer] -->
+    <div id="galleryModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="relative max-w-4xl w-full mx-4">
+            <button onclick="closeGalleryModal()" class="absolute top-4 right-4 text-white hover:text-primary transition-colors z-10">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <img id="modalImage" src="" alt="" class="w-full h-auto rounded-xl">
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Gallery Modal -->
+
+    <!-- @COMPONENT: Product Page Modal [Individual product details] -->
+    <div id="productModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden overflow-y-auto">
+        <div class="container mx-auto px-4 py-8">
+            <div class="bg-card rounded-xl max-w-4xl mx-auto p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 id="productTitle" class="text-2xl font-bold gradient-text">عنوان محصول</h2>
+                    <button onclick="closeProductModal()" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <img id="productImage" src="" alt="" class="w-full h-64 object-cover rounded-xl mb-4">
+                        <div class="grid grid-cols-3 gap-2" data-implementation="Should show product gallery thumbnails">
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" class="w-full h-20 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity" data-mock-image="true">
+                            <img src="https://pixabay.com/get/gd7e52e03d2ab881999f8016733f93a2e68d94d890de8f424b470b2b2aad4e45cb23dd62d91fa9014ed10523b776a93957e538eb4baa1a020baf20893f8b27162_1280.jpg" class="w-full h-20 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity" data-mock-image="true">
+                            <img src="https://pixabay.com/get/gd7e52e03d2ab881999f8016733f93a2e68d94d890de8f424b470b2b2aad4e45cb23dd62d91fa9014ed10523b776a93957e538eb4baa1a020baf20893f8b27162_1280.jpg" class="w-full h-20 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity" data-mock-image="true">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div id="productDescription" class="text-muted-foreground mb-6">
+                            توضیحات تفصیلی محصول در اینجا نمایش داده می‌شود...
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <i class="fas fa-check text-primary"></i>
+                                <span>کیفیت بالا و ضمانت</span>
+                            </div>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <i class="fas fa-check text-primary"></i>
+                                <span>نصب رایگان</span>
+                            </div>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <i class="fas fa-check text-primary"></i>
+                                <span>مشاوره تخصصی</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="makeCall()" class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover-glow transition-all mt-8">
+                            <i class="fas fa-phone ml-2"></i>
+                            ثبت سفارش این محصول
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Product Page Modal -->
+
+    <script>
+        (function() {
+            // @STATE: mobileMenuOpen:boolean = false
+            // @STATE: adminLoggedIn:boolean = false
+            // @STATE: currentGalleryImage:number = 0
+            
+            // TODO: Implement business logic, API calls, or state management
+            
+            // Mobile menu toggle
+            window.toggleMobileMenu = function() {
+                const mobileMenu = document.getElementById('mobileMenu');
+                mobileMenu.classList.toggle('hidden');
+            };
+
+            // Admin login functionality
+            window.showAdminLogin = function() {
+                document.getElementById('adminModal').classList.remove('hidden');
+                document.getElementById('adminModal').classList.add('flex');
+            };
+
+            window.hideAdminLogin = function() {
+                document.getElementById('adminModal').classList.add('hidden');
+                document.getElementById('adminModal').classList.remove('flex');
+            };
+
+            window.attemptLogin = function() {
+                const email = document.getElementById('adminEmail').value;
+                const password = document.getElementById('adminPassword').value;
+                
+                // Authentication logic - matches provided credentials
+                if (email === 'mohamadnadimi84@gmail.com' && password === 'Akliir') {
+                    hideAdminLogin();
+                    document.getElementById('adminPanel').classList.remove('hidden');
+                    // TODO: Set secure session, implement proper authentication
+                } else {
+                    alert('اطلاعات ورود نادرست است');
+                }
+            };
+
+            window.logoutAdmin = function() {
+                document.getElementById('adminPanel').classList.add('hidden');
+                document.getElementById('adminEmail').value = '';
+                document.getElementById('adminPassword').value = '';
+                // TODO: Clear session and redirect
+            };
+
+            // Phone call functionality
+            window.makeCall = function() {
+                window.location.href = 'tel:09159127816';
+            };
+
+            // Gallery modal functionality
+            window.openGalleryModal = function(index) {
+                const galleryImages = [
+                    'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600',
+                    'https://images.unsplash.com/photo-1584622781564-1d987ba4dbc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600',
+                    'https://images.unsplash.com/photo-1542145748-ca0ac2e5e8c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600',
+                    'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600',
+                    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600',
+                    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600'
+                ];
+                
+                document.getElementById('modalImage').src = galleryImages[index];
+                document.getElementById('galleryModal').classList.remove('hidden');
+                document.getElementById('galleryModal').classList.add('flex');
+            };
+
+            window.closeGalleryModal = function() {
+                document.getElementById('galleryModal').classList.add('hidden');
+                document.getElementById('galleryModal').classList.remove('flex');
+            };
+
+            // Product modal functionality
+            window.showProductPage = function(productType) {
+                const productData = {
+                    'puzzle-mirrors': {
+                        title: 'آینه پازل',
+                        image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400',
+                        description: 'آینه های پازل با طراحی منحصر به فرد و کیفیت بالا. مناسب برای فضاهای مسکونی و تجاری. امکان سفارشی سازی طرح و اندازه.'
+                    },
+                    'big-light-mirrors': {
+                        title: 'آینه بگ لایت',
+                        image: 'https://images.unsplash.com/photo-1584622781564-1d987ba4dbc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400',
+                        description: 'آینه های روشنایی دار با تکنولوژی LED مدرن. مناسب برای حمام، سالن زیبایی و فضاهای تجاری. قابلیت تنظیم نور.'
+                    },
+                    'console-frames': {
+                        title: 'شاسی کنسول',
+                        image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400',
+                        description: 'قاب های زیبا و مقاوم برای آینه ها. ساخته شده از بهترین مواد. طراحی کلاسیک و مدرن.'
+                    },
+                    'deformed-mirrors': {
+                        title: 'آینه دفورمه',
+                        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400',
+                        description: 'آینه های هنری با انعکاس منحنی و طراحی خلاقانه. مناسب برای فضاهای هنری و تزیینی.'
+                    },
+                    'double-glass': {
+                        title: 'شیشه دوجداره',
+                        image: 'https://images.unsplash.com/photo-1542145748-ca0ac2e5e8c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400',
+                        description: 'شیشه های دوجداره با قابلیت عایق صوت و حرارت. مناسب برای پنجره ها و درب ها.'
+                    },
+                    'security-glass': {
+                        title: 'شیشه سکوریت',
+                        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400',
+                        description: 'شیشه های ایمنی با مقاومت بالا. مناسب برای فضاهای تجاری و مسکونی.'
+                    },
+                    'textured-glass': {
+                        title: 'شیشه مشجر',
+                        image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400',
+                        description: 'شیشه های تزیینی با طرح های مختلف. مناسب برای کابینت، پارتیشن و تزیینات.'
+                    },
+                    'glass-hinges': {
+                        title: 'لولا شیشه سکوریت',
+                        image: 'https://images.unsplash.com/photo-1558618047-b8dd7f6f8c8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400',
+                        description: 'لولاهای مقاوم و با کیفیت برای شیشه های سکوریت. مناسب برای درب های شیشه ای.'
+                    }
+                };
+
+                const product = productData[productType];
+                if (product) {
+                    document.getElementById('productTitle').textContent = product.title;
+                    document.getElementById('productImage').src = product.image;
+                    document.getElementById('productDescription').textContent = product.description;
+                    document.getElementById('productModal').classList.remove('hidden');
+                }
+            };
+
+            window.closeProductModal = function() {
+                document.getElementById('productModal').classList.add('hidden');
+            };
+
+            // Scroll reveal animation
+            function revealOnScroll() {
+                const reveals = document.querySelectorAll('.scroll-reveal');
+                reveals.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('revealed');
+                    }
+                });
+            }
+
+            // Event listeners
+            window.addEventListener('scroll', revealOnScroll);
+            window.addEventListener('load', revealOnScroll);
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Close modals when clicking outside
+            document.addEventListener('click', function(e) {
+                if (e.target.id === 'adminModal') {
+                    hideAdminLogin();
+                }
+                if (e.target.id === 'galleryModal') {
+                    closeGalleryModal();
+                }
+                if (e.target.id === 'productModal') {
+                    closeProductModal();
+                }
+            });
+
+            // Keyboard navigation for modals
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    hideAdminLogin();
+                    closeGalleryModal();
+                    closeProductModal();
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
